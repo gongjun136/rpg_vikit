@@ -21,6 +21,13 @@ FIND_PACKAGE(OpenCV REQUIRED)
 find_package(Eigen3 REQUIRED)
 FIND_PACKAGE(Sophus REQUIRED)
 
+if(TARGET Sophus::Sophus)
+  get_target_property(Sophus_INCLUDE_DIRS Sophus::Sophus INTERFACE_INCLUDE_DIRECTORIES)
+  set(Sophus_LIBRARIES Sophus::Sophus)
+elseif(NOT Sophus_LIBRARIES)
+  set(Sophus_LIBRARIES Sophus)
+endif()
+
 # Include dirs
 INCLUDE_DIRECTORIES(
   include

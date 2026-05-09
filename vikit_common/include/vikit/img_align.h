@@ -18,14 +18,13 @@
 #include <vikit/pinhole_camera.h>
 #include <vikit/nlls_solver.h>
 #include <vikit/performance_monitor.h>
-#include <sophus/se3.h>
+#include <vikit/sophus_compat.h>
 
 namespace vk {
 
 using namespace std;
 using namespace Eigen;
 using namespace vk;
-using namespace Sophus;
 
 //! Forward Compositional Image Alignment
 class ForwardCompositionalSE3 : public NLLSSolver<6, SE3> {
